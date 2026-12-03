@@ -73,7 +73,7 @@ function AddingNote(props)
             const response = await axios.post(`${ApiAddress}/createNote`,requestBody,{headers:{"Authorization":`Bearer ${token}`}})
             setNoteCode(response.data.code)
             setNoteId(response.data.id)
-            setNoteLink(`http://localhost:3000/note/${response.data.id}`)
+            setNoteLink(`https://notelyboard.web.app/note/${response.data.id}`)
             setShowNoteCode(true)
             const authorizedNotes = JSON.parse(sessionStorage.getItem('authorizedNotes')) || []
             authorizedNotes.push(response.data.id)
